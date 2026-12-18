@@ -1,0 +1,18 @@
+At 445 cap all T support 31 bad 16 inverse invariant 58 excludes s
+At 447 cap 31 T support 69 bad 44 inverse invariant 58 excludes s
+All 55 increased entrance costs excluded. Remaining invariant states [(0, 2, 17), (1, 2, 20), (2, 0, 25)]
+E in boundary coordinates
+0 1 [2, 4]
+0 2 [1, 5, 7, 11, 13, 17]
+1 0 [4, 5, 8]
+1 1 [2, 3, 4, 5, 6, 7]
+1 2 [1, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20]
+2 0 [11, 13, 17, 19, 25]
+2 1 [5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 22, 23]
+2 2 [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22]
+Obstruction 446 (283, 282, 17) prefix cost 32 suffix cost 25 no A return
+Integer replay 25815 steps, max H 32 SHA256 of lowercase R hex, no prefix or newline
+9de0f8de5e83b90b4890ac21966c9b61e189158ac511145c68eca0e11234b2a2
+Obstruction 448 (284, 283, 14) prefix cost 31 suffix cost 29 no A return
+Integer replay 25815 steps, max H 31 SHA256 of lowercase R hex, no prefix or newline
+be225da0d4b847eab083953286b429b5e2d8c434ea6b51012854176a6a96edef

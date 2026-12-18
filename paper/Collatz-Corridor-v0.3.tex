@@ -1,0 +1,510 @@
+% Earliest Collatz meetings in a shared multiplier corridor -- discussion draft v0.3.
+% Self-contained source. Run pdflatex twice. The figure uses TikZ only.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.9in,bottom=.88in,footskip=30pt,headheight=16pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{152E43}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{soft}{HTML}{486072}
+\definecolor{line}{HTML}{D5DEDF}
+\definecolor{wash}{HTML}{EDF6F4}
+\definecolor{rust}{HTML}{A34222}
+\hypersetup{pdftitle={Earliest Collatz meetings in a shared multiplier corridor},pdfauthor={Elias De Jesus},colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}EARLIEST COLLATZ MEETINGS}
+\fancyhead[R]{\small\sffamily\color{soft}DISCUSSION DRAFT\quad v0.3}
+\fancyfoot[L]{\small\sffamily\color{soft}Elias De Jesus\qquad 18 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\footrulewidth}{.3pt}
+\renewcommand{\qedsymbol}{\ensuremath{\square}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\hd}[1]{{\noindent\color{ink}\sffamily\bfseries\fontsize{20.74}{23}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\sffamily\bfseries\large #1\par}\nobreak\vspace{-3pt}}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vspace{3pt}{\small\sffamily\color{soft}#1\par}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\bits}{\log_2}
+\newcommand{\cl}[1]{\texttt{#1}}
+\newcommand{\kt}{K_0}
+\newcommand{\sm}{\small\renewcommand{\arraystretch}{1.18}}
+\linespread{1.035}
+\begin{document}\color{ink}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\fontsize{24.88}{27}\selectfont Earliest Collatz meetings in a shared\\[1pt] multiplier corridor\par}
+{\large Elias De Jesus}\hfill{\sffamily\small\color{sea}Open for independent verification}
+
+\textbf{Abstract.}
+Two shortcut Collatz trajectories \emph{meet}, in the sense studied here, when their values and their cumulative odd-input counts first agree at the same step. We require the multiplicative coefficient on \emph{both} trajectories to lie between $1$ and $K$ at every prefix. A finite certificate excludes such a meeting when $K\le 32/3$. Just above that threshold the earliest meeting time is determined by a one-sided rational approximation to $\log_3 2$. For starts four apart we then count the paired parity histories attaining that minimum, subject to a bound $D$ on an integer displacement. A bound of $300$ initially retains almost every history allowed by a bound of $500$. We determine the first admissible meeting time at which the retained share drops below one half. The certificate is a comparison of finite integer products at two consecutive arithmetic records; no trajectory is iterated.
+
+\key{\textbf{First half-count crossing.} The first admissible meeting time at which $2N_{300}(M)<N_{500}(M)$ is
+\[M=4{,}204{,}082{,}146{,}118{,}949{,}242\ \text{shortcut steps},\]
+immediately after $M=3{,}573{,}963{,}900{,}593{,}284{,}477$. The proof needs neither the limiting growth rates of Section~7 nor any appendix.}
+
+\begin{center}
+\begin{tikzpicture}[x=1.81cm,y=.047cm,font=\small\sffamily]
+\foreach \j in {25,50,75,100}{
+ \draw[line] (0,\j)--(7,\j);
+ \node[anchor=east,text=soft] at (0,\j) {\j\%};
+}
+\draw[sea!75!black,densely dashed] (0,50)--(7,50);
+\node[anchor=west,text=sea!75!black,font=\scriptsize\sffamily] at (5.15,53.2) {half-count line};
+\draw[soft] (0,20)--(7,20);
+\foreach \i in {0,1,...,7}{
+ \draw[soft] (\i,20)--(\i,18.5);
+ \node[anchor=north,text=soft] at (\i,18) {\i};
+}
+\foreach \i/\j in {.423373/92.5545,1.053491/82.4871,1.683609/73.5147,2.313727/65.5183,2.943846/58.3917,4.8342/41.3349,5.464319/36.8388,6.094437/32.8317,6.724555/29.2605}
+ \fill[ink] (\i,\j) circle (2.15pt);
+\fill[sea] (3.573964,52.0403) circle (3pt);
+\fill[rust] (4.204082,46.3797) circle (3pt);
+\draw[sea] (3.573964,55)--(3.573964,69)--(4.04,69);
+\node[anchor=west,text=sea] at (4.04,69) {\bfseries 52.04\%};
+\draw[rust] (4.204082,43.5)--(4.204082,31)--(3.73,31);
+\node[anchor=east,text=rust] at (3.73,31) {\bfseries 46.38\%};
+\node[text=soft] at (3.5,3) {Earliest meeting time $M$ in units of $10^{18}$ shortcut steps};
+\node[text=soft,rotate=90] at (-.52,60) {retained share $N_{300}(M)/N_{500}(M)$};
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 1.} Eleven consecutive admissible records. Each dot gives the retained share $N_{300}(M)/N_{500}(M)$, with $N_{500}$ in the denominator. The two highlighted records straddle one half. \emph{Rounding.} The times $M$ are exact integers; only the plotted shares are rounded, from the enclosures of Section~5 and Appendix~A.1. The comparison is between two finite cutoffs: relative to \emph{all} histories the first crossing could occur earlier.}
+
+\sub{Scope and status}
+Sections 1--6 are finite: every assertion in them is an identity, a finite enumeration, or an inequality between explicit integers. Section~7 is a separate limit theorem and may be read independently; the finite crossing does not use it. The appendices hold proved technical refinements (A), proposed extensions still under test (B) and an open quantitative question (C). Nothing here bears on whether a particular positive integer has a divergent Collatz orbit.
+
+\src{This is a computational research draft circulated for scrutiny. Independent implementations, counterexamples and prior references are welcome. The verification guide, provenance statement and references are in Section~8.}
+\newpage
+\pdfbookmark[1]{1. The problem and its arithmetic}{problem}
+\hd{1\quad The problem and its arithmetic}
+Write $F(x)=x/2$ for even $x$ and $F(x)=(3x+1)/2$ for odd $x$. Along a trajectory let $J_t$ be the number of \emph{odd inputs} among the first $t$ inputs, and put
+\[
+ C_t=\frac{3^{J_t}}{2^{t}},\qquad\text{so that}\qquad F^t(x)=C_tx+b_t
+\]
+with an additive term $b_t$ determined by the parity word. The \emph{corridor condition} at level $K$ is $1\le C_t\le K$, imposed on \emph{both} trajectories at every prefix through contact.
+
+Let $Y>Z>0$ be integers and set $R=F^t(Y)$, $X=F^t(Z)$, with $J_R,J_X$ their odd-input counts. A \emph{counted meeting} is the first time $t$ at which $R=X$ \emph{and} $J_R=J_X$. Equality of values alone is not enough: the two tracks keep their labels, and a merge at unequal counts is never counted.
+
+\sub{What is minimized, and what is counted}
+First minimize the counted meeting time over \emph{all} pairs of distinct positive starts admissible at level $K$. Call the minimum $M$. Only then do we restrict to the starts four apart that attain $M$, and only then do we impose the displacement cutoff. Write
+\[
+ d=J_X-J_R,\qquad d_\pm=\max(\pm d,0),\qquad
+ H=3^{d_+}R-3^{d_-}X,\qquad P=\max(C_R,C_X),
+\]
+and let $N_D(M)$ be the number of distinct paired parity histories from gap-four starts that attain $M$ and satisfy $|H|\le D$ at every step through contact. We allow $D=\infty$. The cutoff applies to the \emph{integer} $H$ directly; the multiplier $P$ enters only through the corridor test. Exchanging the two tracks sends $(d,H,P)$ to $(-d,-H,P)$.
+
+\sub{The state update and integer realization}
+Let $a,b$ be the current input parities on the $R$- and $X$-tracks. Put $e=d+b-a$ and $\kappa=a+e_+-d_+$. Substituting the shortcut map gives
+\[
+ b\equiv a+H\!\!\pmod 2,\qquad
+ 2H'=3^{\kappa}H+3^{e_+}a-3^{e_-}b,\qquad 2P'=3^{\kappa}P,
+ \qquad \kappa\in\{0,1\}. \tag{1}
+\]
+Only $a$ is free: the partner bit $b$ is forced by the parity congruence. A history is therefore one word, not two, and $N_D(M)$ counts \emph{reference} words.
+
+A prefix of length $t$ determines one residue class of $Y$ modulo $2^t$, by induction: adding $2^t$ to $Y$ changes $R$ by the odd number $3^{J_R}$, so exactly one of the two lifts carries the next required parity. Choosing any positive lift with $Y>4$ and setting $Z=Y-4$ realizes the whole formal history from the initial profile $d=0$, $H=4$. Hence formal histories and residue classes correspond bijectively, arbitrary positive lifts create no further histories, and splicing two histories at a common count offset and common $H$ again yields a realizable history, although the realizing integers change.
+
+\sub{Notation used throughout}
+\begin{center}\sm
+\begin{tabular}{@{}ll@{\quad}ll@{}}\toprule
+$\kt=32/3$, $K_1=3^{11}/2^{14}$ & threshold, ceiling&
+$A,B,T$ & blocks of $485,1054,480$ steps\\
+$n_+(K)$, $M$ & index, meeting time&
+$\mathcal R$, $s=(0,0,4)$ & profiles, start profile\\
+$D$, $N_D(M)$ & cutoff, history count&
+$k$ & comparison depth (Section 6)\\
+$\kappa\in\{0,1\}$ & exponent in (1)&
+$p$, $q$, $j=q-23p$ & run counts of the schedule\\
+$\rho=23.4167898\ldots$ & $-\log r/\log v$&
+$G(M)$ & $\ln(N_{500}(M)/N_{300}(M))$\\\bottomrule
+\end{tabular}\end{center}
+\src{The two uses of the letter $R$ are kept apart by typeface: $R$ is the value on the higher-labelled track, $\mathcal R$ is the set of boundary profiles of Section~4. The canonical paired dynamics and its dyadic realization have precedents; see Section~8.}
+\newpage
+\pdfbookmark[1]{2. A necessary crossing and a forced ending}{timing}
+\hd{2\quad The earliest meeting time}
+\key{\textbf{Theorem 1.} Let $\kt=32/3$ and $K_1=3^{11}/2^{14}$. No counted meeting occurs when $K\le\kt$. If $\kt<K<K_1$, put
+\[
+ n_+(K)=\min\Big\{\,l\ge1:\ 1<\tfrac{3^{m}}{2^{l}}\le \tfrac{K}{\kt}\ \text{for some integer } m\,\Big\}.
+\]
+Then the earliest counted meeting time is $M=n_+(K)+34$. It is attained by a pair of starts four apart; among optimal gap-four histories the \emph{least} attainable value of $\max|H|$ is exactly $31$; and the optimal $(n_+,m)$ are successive records for the least positive value of $m\log 3-n\log 2$.}
+
+Existence of $n_+(K)$ follows from the irrationality of $\log_32$ and the density of its multiples modulo one. \emph{Both endpoint conventions matter.} The range $\kt<K<K_1$ is open at both ends: at $K=\kt$ the certificate below forbids a meeting, and at $K=K_1$ the index would be $n_+=19$, with $3^{12}/2^{19}=K_1/\kt$ exactly, which the strict upper constraint $K<K_1$ excludes. Inside the definition of $n_+$ the inequality is strict below and \emph{closed} above: $3^m/2^l$ may equal $K/\kt$.
+
+\sub{Both starts are odd, and the displacement stays positive}
+An even first input violates $C_1\ge1$, so both starts are odd. The odd branch outputs $2$ modulo $3$, and halving preserves a nonzero residue, so at every positive time both values are units modulo three. Consequently $3\nmid H$ whenever $d\ne0$, and $H=0$ is equivalent to a counted meeting. Since no positive-time coefficient equals one and $K<K_1<11$, unique factorization gives $3^{|d|}<P<11$, whence $|d|\le2$.
+
+\textbf{Sign.} If $H>0$, a negative update in (1) requires $b=1$. For $d\ge-1$ the right side of $2H'$ is at least $H-1$ when $a=0$ and at least $3H-2$ when $a=1$; for $d=-2$ it is $H-3$ or $3H-8$. Evenness of the right side then leaves only $(H,a)=(1,0)$ and $(2,1)$, both at $d=-2$, where $C_R>9$. In the first case $R=9X+1$ forces an even preceding input and hence a preceding coefficient above $18$; in the second the next coefficient exceeds $27/2$. Both exceed the ceiling. Hence $H>0$ before contact.
+
+\sub{Lemma 2.1 (a crossing is necessary)}
+\emph{At some time before contact, $P>\kt$ and $(d,H)=(-1,20)$ or $(-1,29)$.}
+
+Suppose neither state occurs. Run the recurrence backwards from the contact row $(d,H)=(0,0)$ with the open interval $(1,11)$ for $P$. From a row $(d,H)$ with interval $(\ell,u)$ and preceding input pair $a,b$, put
+\[
+ e=d+a-b,\qquad \kappa=a+d_+-e_+,\qquad
+ \tilde H=\frac{2H-3^{d_+}a+3^{d_-}b}{3^{\kappa}},
+\]
+keep only positive integral $\tilde H$, and discard $3\mid\tilde H$ when $e\ne0$. Intersect $(2\ell/3^{\kappa},2u/3^{\kappa})$ with $(3^{|e|},11)$ to obtain the predecessor interval, capping the two hypothesised rows at $\kt$.
+
+Above $11/2$ the track carrying the larger coefficient must just have taken an odd input, else its coefficient one step earlier would exceed $11$; this situation occurs only after time one, where both coefficients equal $3/2$. For $e=0$ both tracks took the odd branch, which forces $3\mid\tilde H$. Otherwise put $w=\tilde H$ for $e<0$ and $w=-\tilde H$ for $e>0$; the value on the higher-coefficient track is $3^{|e|}$ times the other plus $w$, so the odd output forces $w\equiv2\pmod3$, and for $|e|=2$ the input to that odd branch, $(2(9x+w)-1)/3$, must be a unit modulo three, which requires $9\nmid 2w-1$. A failed test caps the predecessor interval at $11/2$. Neither $11/2$ nor $\kt$ is a quotient of a power of three by a power of two, so all intervals stay open.
+
+Replacing each destination row by the interval hull of its old and incoming bounds only enlarges the search and cannot lose a path. The queue closes at $50$ rows, and a fresh sweep verifies all $70$ nonempty inclusions. At time one, $d=0$, $H>0$, $3\mid H$ and $P=3/2$; the seven rows carrying those discrete data all have lower endpoint at least $2$. This contradiction proves the lemma, and with it the impossibility of a meeting when $K\le\kt$. \hfill$\square$
+
+\sub{The 39-step ending and the origin of 34}
+From either crossing write $p_0=P\in(\kt,11)$, so that $d=-1$ and the coefficients are $p_0$ and $p_0/3$. After $s$ further steps with $j$ additional odd inputs on the $R$-track they are $p_03^{j}/2^{s}$ and $p_03^{j+d}/2^{s}$. Enumerating (1) and testing the intersection with $\kt<p_0<11$ separately at each step -- a relaxation, since it allows a fresh $p_0$ at every time -- gives $1{,}604$ states in $39$ layers with no counted contact before step $39$ and exactly one at step $39$, from the crossing of height $20$. The two chronological words are
+\[
+ R:\ 01001(011)^9 0011100,\qquad X:\ 01010(110)^9 1001101 .
+\]
+Relative to $p_0$, the extrema of this ending are $3/32$ and $1$, and its maximum displacement is $20$.
+
+At a crossing time $t$ the larger coefficient is $3^{J_R}/2^{t}$, so
+$1<3^{J_R+1}/2^{t+5}=P/\kt\le K/\kt$, giving $t\ge n_+-5$. Added to the forced delay of $39$ steps this yields $M\ge n_+ +34$; the offset $34=39-5$ is exactly this bookkeeping. Equality forces the height-$20$ crossing at time $n_+-5$ with counts $(m-1,m-2)$, and $m$ is unique because $K/\kt<3$. The construction in Section~4 attains the bound, and testing all residues of $Y$ modulo $256$ leaves exactly $31$ and $159$ after eight steps, with profiles $(6,7,31)$ and $(7,6,32)$; this is the obstruction that makes $31$ the least attainable maximum displacement. Individual optimal histories may of course run higher: at $M=118$ the largest is $41$.
+
+\sub{A small example, replayed}
+The least admissible record is $(n_+,m)=(84,53)$, so $M=118$ and the extreme admissible level is $K=\kt\,3^{53}/2^{84}=3^{52}/2^{79}=10.68896\ldots$ Take
+\[
+ Y=128{,}129{,}178{,}048{,}304{,}782{,}687{,}746{,}634{,}953{,}723{,}935,\qquad Z=Y-4 .
+\]
+Applying $F$ directly to both integers: both coefficients stay in $[1,K]$ for all $118$ steps, the peak $K$ is attained at step $79=M-39$, the maximum of $|H|$ along the pair is $31$, and the first counted meeting is at step $118$, at the common value $234{,}532{,}296{,}313{,}163{,}904{,}932{,}472{,}712{,}259{,}968{,}202$ with common odd count $75$. A direct enumeration of all optimal gap-four histories at this record gives
+\[
+ N_{31}(118)=27{,}000,\qquad N_{41}(118)=N_{300}(118)=N_{500}(118)=1{,}177{,}358,
+\]
+the three large cutoffs agreeing because the maximum displacement over all optimal histories here is $41$. At the next two admissible records the corresponding maxima are $164$ and $269$, so $300$, $500$ and $700$ also agree there.
+\newpage
+\pdfbookmark[1]{3. The record schedule and its phases}{schedule}
+\hd{3\quad The record schedule, its phases and its cuts}
+\sub{Two block lengths}
+Set
+\[
+ A=(485,306),\quad B=(1054,665),\qquad
+ r=\frac{3^{306}}{2^{485}},\quad v=\frac{3^{665}}{2^{1054}},\quad
+ \rho=\frac{\log(1/r)}{\log v},
+\]
+each vector giving a length and a baseline odd count. Integer comparisons give $r<1<v$ and $rv^{23}<1<rv^{24}$, so $23<\rho<24$, irrational because $\det(A,B)=485\cdot665-306\cdot1054=1$. For $n>1054$ write $(n,m)=pA+qB$, unique by unimodularity; minimality of the error forces $1<r^pv^q<v$, and $p\le0$ would force $q\ge1$ against that bound, so $p>0$ and $q=\ceil{p\rho}$.
+
+Start with baseline $c=1$: while $c<1/r$ take $B$ and multiply $c$ by $v$, then take $A$ and multiply $c$ by $r$. Each run is therefore $B^{23}A$ or $B^{24}A$ in chronological order, of length $24{,}727$ or $25{,}781$; of the two only the second is an upper record, since $3^{15601}<2^{24727}$ while $3^{16266}>2^{25781}$. Writing $c=v^{x}$ at a run entrance, the phase evolves by $x\mapsto\{x-\rho\}$, and the first $p$ runs use $q$ copies of $B$ by telescoping. The final $A$ is shortened to $480$ steps, written $T$, with prescribed endpoint $(305,304,20)$ in local counts, five steps before the full block would end.
+
+\sub{Phases: which interval belongs to which block}
+\key{At a block entrance let the two odd-count offsets above the baseline be $i,j$. At local step $t$ each coefficient is $c3^{\mu}/2^{t}$, with $\mu$ including that track's starting offset. Use the entry interval
+\[
+ [l,u]=[1,1/r]\ \text{ for }B,\qquad [l,u]=[1/r,v/r]\ \text{ for }A,
+\]
+and admit the odd counts $\mu$ with
+\[
+ l\,3^{\mu}\ge 2^{t},\qquad u\,3^{\mu+1}\le 32\cdot 2^{t}. \tag{2}
+\]
+\textbf{Restart the local clock and subtract the baseline odd count at every cut; the boundary state carries through unchanged.}}
+
+Each adjacent excluded count fails throughout the open interval, checked at the opposite endpoint; $c=1$ is checked separately; and neither $1/r$ nor $v/r$ is reached on the schedule, so the intervals are formal at their unused endpoints. Every boundary offset lies in $\{0,1,2\}$, and the last step of $T$ uses its prescribed peak in place of (2).
+
+The convention is not cosmetic: applying the $A$ interval globally over a $1054$-step length, instead of restarting with $B$'s interval at each cut, changes exactly two of the $1{,}055$ bands.
+\begin{center}\sm
+\begin{tabular}{@{}clll@{}}\toprule
+Local step & $B$ interval $[1,1/r]$ & extended $A$ interval $[1/r,v/r]$ & reason\\\midrule
+$480$ & $303,304,305$ & $303,304$ & $3^{305}/2^{480}=(32/3)\,r$\\
+$485$ & $307,308$ & $306,307,308$ & $3^{306}/2^{485}=r$\\\bottomrule
+\end{tabular}\end{center}
+At step $480$ the $B$ ceiling holds \emph{at equality} for the count $305$, since $u\,3^{306}=3^{306}/r=32\cdot2^{480}$ exactly, whereas the larger endpoint $v/r$ gives $(32/3)v>32/3$ and excludes it. At step $485$ the lower endpoint differs instead, and the $A$ interval admits $306$. Two layers out of $1{,}055$ move the comparison in its fifteenth significant figure: the single-$B$ return count has $114$ digits under either convention, but begins $168120020585815$ under the block rule and $168120016935043$ under one global interval; they end in $717323928710786$ and $647904347944739$.
+\newpage
+\pdfbookmark[1]{4. Comparing counts without listing histories}{products}
+\hd{4\quad Comparing counts without listing histories}
+\sub{Completing the proof of Theorem 1}
+Write $s=(0,0,4)$ in boundary coordinates (the two count offsets and $H$). Explicit integer witnesses give $s$-returns through $A$ and through $B$, and a path from $s$ through $T$ to the prescribed peak, all with maximum displacement $31$. Concatenating returns, then $T$, then the $39$ forced steps, and lifting by (1), realizes the whole word; the schedule makes the peak $\kt\,3^{m}/2^{n}\le K$. The admissible records with $n\le1054$ are $(84,53)$, $(569,359)$ and $(1054,665)$, each covered by a direct witness, and the residue test after eight steps gives sharpness of $31$. With Lemma 2.1 this completes Theorem 1. \hfill$\square$
+
+\sub{Three positive-column comparisons}
+For $D\in\{300,500,700\}$ let $A_D,B_D$ also denote the nonnegative transfer matrices counting admissible paths through those blocks, with \emph{starting} profiles indexing rows, the cutoff enforced at every internal step, and the phase convention of Section~3 applied at every cut. Let $\mathbf t$ be the column giving the number of $T$-paths to the prescribed peak; the fixed $39$-step suffix contributes exactly one continuation. The set $\mathcal R$ of profiles reached from $s$ after $23$ copies of $B$ contains $s$ and is verified to be closed under both blocks; we restrict to it. With $e_s$ the indicator column of $s$ put
+\[
+ z=B^{23}e_s,\qquad C=B^{23}A,\qquad u=B^{23}\mathbf t .
+\]
+The computation gives $z_s>0$ and shows that $Bz$, $Cz$ and $u$ have \emph{exactly} the support of $z$, zero entries included. Writing $\beta_\pm,\alpha_\pm,\gamma_\pm$ for the minimum and maximum of their entrywise ratios to $z$ on that support, and $j=q-23p=\ceil{(\rho-23)p}$,
+\[
+ \boxed{\ z_s\gamma_-\alpha_-^{\,p-1}\beta_-^{\,j}
+ \ \le\ N_D(M)\ \le\
+ z_s\gamma_+\alpha_+^{\,p-1}\beta_+^{\,j}.\ } \tag{3}
+\]
+Products read left to right in chronological order. To bound the count one applies the factors to $u$ starting from the rightmost; each factor is a nonnegative matrix and so preserves the order of nonnegative columns, and the proof keeps the prescribed order of the $p-1$ complete $C$ factors and the $j$ single $B$ factors.
+\begin{center}\sm
+\begin{tabular}{@{}lrrr@{}}\toprule
+Displacement cutoff & 300 & 500 & 700\\\midrule
+Profiles in $\mathcal R$ &417&759&1{,}053\\
+Profiles with $z>0$ &317&575&790\\\bottomrule
+\end{tabular}\end{center}
+
+\sub{4.1\quad Why isolated returns are not enough}
+A run can end in many profiles, and each endpoint contributes as many times as it has admissible continuations. An \emph{isolated} return counts only the paths that end at $s$. Restoring the cutoff subscript, let $C_D=B_D^{23}A_D$, $z_D=B_D^{23}e_s$, and
+\[
+ L_D=(C_D)_{ss},\qquad
+ a_D=\frac{(C_Dz_D)_s}{(z_D)_s}=\sum_{i}(C_D)_{si}\frac{(z_D)_i}{(z_D)_s},
+\]
+so that $L_D$ is just the $i=s$ term of $a_D$. Inequality (3) bounds every live row by the minimum and maximum of these quotients, $a_D$ among them. The $23$ trailing $B$ blocks define a comparison column only; they add no steps to the meeting time.
+
+\textbf{How large is the difference?} Let $\pi_D=L_D/a_D$ be the fraction of the numerator weight passing through $s$ at the cut. For either cutoff
+\[
+ 9.38\cdot10^{-28}<\pi_D<9.39\cdot10^{-28},
+\]
+so insisting on a return to $s$ at a single interior cut discards all but about one part in $10^{27}$ of the weight; the single profile $(1,2,169)$ alone carries more than one sixth of it. A product of isolated returns is therefore not an approximation to the count: it is a different quantity, smaller by a factor of this size at every forced return. What survives the cross-cutoff ratio is far smaller. With $\Delta Q=Q_{500}/Q_{300}-1$ for any positive $Q_D$, and $a_D(k)$ obtained by replacing $23$ by $k$ in $z_D$ only,
+\begin{center}\sm
+\begin{tabular}{@{}lr@{}}\toprule
+Comparison & $10^{15}\,\Delta Q$ (rounded)\\\midrule
+Isolated return $(A_DB_D^{23})_{ss}$, reverse block order & 4.041823383105\\
+Isolated return $L_D=a_D(0)$, scheduled order & 4.040960248940\\
+One following $B$ block, $a_D(1)$ & 4.239909138809\\
+Six following $B$ blocks, $a_D(6)$ & 4.518917451162\\
+Comparison used in (3) at $s$, $a_D(23)$ & 4.518917451140\\\bottomrule
+\end{tabular}\end{center}
+and $1+\Delta a=(1+\Delta L)\,\pi_{300}/\pi_{500}$ with $\pi_{300}/\pi_{500}-1\approx4.7795720\cdot10^{-16}$. Because the two $\pi_D$ nearly cancel, an isolated return still reproduces the first three significant figures -- which is precisely why agreement in leading decimals certifies nothing here.
+
+\sub{A check against actual meetings}
+Put $Q_D=N_D(50{,}542)/N_D(25{,}815)$; these records have $(p,q)=(2,47)$ and $(1,24)$, both with $j=1$. Counting forward one shortcut at a time through contact, with no block decomposition, phase, transfer quotient, reverse search or prescribed ending, gives four exact integers with
+\[
+ \Delta Q=4.5189174511402753\cdot10^{-15}\quad\text{(rounded)} .
+\]
+As exact fractions $\Delta Q$ and $\Delta a$ are \emph{distinct}, differing by $5.896\cdot10^{-74}$. This is a check on two records, not on all of them: it confirms that the depth-$23$ starting-state quotient is the right order of magnitude and the right leading digits at the two lengths where a direct count is feasible. The conclusion over \emph{every} record still needs the uniform all-row inequalities (3), since a single row cannot bound a product of matrices.
+\newpage
+\pdfbookmark[1]{5. The first half-count crossing}{crossing}
+\hd{5\quad The first half-count crossing}
+\key{\textbf{Theorem 2.} Among the distinct optimal meeting times of Theorem 1, the first $M$ with $N_{300}(M)<N_{500}(M)/2$ is
+\[M=4{,}204{,}082{,}146{,}118{,}949{,}242,\]
+and the inequality persists at every later record.}
+
+\sub{Proof from three coarse rational bounds}
+For $\sigma\in\{-,+\}$, with $-\sigma$ the opposite sign, set
+\[
+ 1+x_\sigma=\frac{\alpha_{500,\sigma}}{\alpha_{300,-\sigma}},\quad
+ 1+y_\sigma=\frac{\beta_{500,\sigma}}{\beta_{300,-\sigma}},\quad
+ 1+w_\sigma=\frac{(z_{500})_s\,\gamma_{500,\sigma}}{(z_{300})_s\,\gamma_{300,-\sigma}} .
+\]
+Exact cross multiplication of the integer extrema gives, for either choice of $\sigma$,
+\[
+ 4.50\cdot10^{-15}<x<4.60\cdot10^{-15},\qquad
+ 0<y<2\cdot10^{-16},\qquad 0<w<5\cdot10^{-15}. \tag{4}
+\]
+By (3), $G(M)=\ln\big(N_{500}(M)/N_{300}(M)\big)$ lies between the two values of
+$G_\sigma=(p-1)\ln(1+x_\sigma)+j\ln(1+y_\sigma)+\ln(1+w_\sigma)$.
+All three factors exceed one, so both bounds increase with $p$, as does $M=485p+1054\ceil{\rho p}+34$. Consider the two consecutive records
+\begin{center}\sm
+\begin{tabular}{@{}crrrr@{}}\toprule
+& $M$ & $m$ & $p-1$ & $j$\\\midrule
+$U$ & $3{,}573{,}963{,}900{,}593{,}284{,}477$ & $2{,}254{,}920{,}163{,}074{,}605{,}758$&$142{,}013{,}899{,}685{,}662$&$59{,}189{,}945{,}982{,}823$\\
+$V$ & $4{,}204{,}082{,}146{,}118{,}949{,}242$ & $2{,}652{,}480{,}512{,}444{,}992{,}541$&$167{,}052{,}079{,}085{,}105$&$69{,}625{,}603{,}967{,}299$\\\bottomrule
+\end{tabular}\end{center}
+with $p=665n-1054m$ and $j=485m-306n-23p$ recovered from $n=M-34$. Using $t/(1+t)\le\ln(1+t)\le t$ with (4),
+\[
+ \begin{aligned}
+ G(U)&\le 142013899685662\,(4.60\cdot10^{-15})+59189945982823\,(2\cdot10^{-16})+5\cdot10^{-15}<2/3,\\
+ G(V)&\ge 167052079085105\,\frac{4.50\cdot10^{-15}}{1+4.50\cdot10^{-15}}>3/4 ,
+ \end{aligned}
+\]
+and the midpoint and trapezoid estimates for $\int_1^2dt/t$ give $2/3<\ln2<3/4$. Monotonicity in $p$ of both bounds therefore settles every earlier record (share above one half) and every later one (share below), once no record lies strictly between $U$ and $V$. \hfill$\square$
+
+\sub{Why no record intervenes}
+Let $L=V-U$ in $(n,m)$ coordinates and $e(n,m)=m\ln3-n\ln2$. Both coordinates of $L$ are positive, $|\det(U,L)|=1$ and $0<e(V)<e(U)$, so $e(L)<0$. Any positive-denominator point improving on $e(U)$ has the form $iU+kL$ with $i,k\ge1$: for $i\le0$ positivity forces $k>0$ and a negative error, and for $k\le0$ it forces $i\ge1$ and an error at least $e(U)$. Its denominator is therefore at least that of $V$. The same argument shows $U$ is itself a record.
+
+\sub{What has to be monotone, and what does not}
+The proof uses monotonicity in $p$ of the two \emph{bounds} -- which holds because $1+x_\sigma$ and $1+y_\sigma$ exceed one -- and of $M$. It does \emph{not} assume the observed ratio $N_{300}/N_{500}$ is monotone in $M$. Everything above is a finite comparison of explicit integers with two logarithm estimates, and stands with Section~7 and all appendices deleted.
+\src{Figure~1 uses the finer enclosures of Appendix~A.1: with the depth-23 extrema both endpoints of $G(U)$ round to $0.65315171870350$ and both of $G(V)$ to $0.76830755868923$, giving the shares $52.0403\%$ and $46.3797\%$.}
+\newpage
+\pdfbookmark[1]{6. The least comparison depth}{depth}
+\hd{6\quad How short may the comparison column be?}
+The $23$ trailing $B$ blocks in $z=B^{23}e_s$ are an auxiliary device. Reducing them costs nothing physically and shortens the certificate, so it is natural to ask how far they can be cut. We isolate the question as a separate proposition, scoped to one family of comparison columns. \emph{The proof of Theorem 2 in Section~5 is unchanged and remains the primary argument}; the physical runs continue to contain $23$ or $24$ copies of $B$.
+
+\key{\textbf{Proposition 6.1.} Fix $C=B^{23}A$ and $u=B^{23}\mathbf t$, the reachable set $\mathcal R$ of Section~4 at each cutoff, and a common integer $k\ge0$ for both cutoffs. Replace only the comparison column by $z_k=B^{k}e_s$, and require $(z_k)_s>0$ and that $Bz_k$, $Cz_k$, $u$ each have exactly the support of $z_k$. Then the product test $G_+(U)<\ln2<G_-(V)$ succeeds at $k=11$ and fails at every admissible $k\le10$. Within this family, $11$ is the least sufficient depth.}
+
+\sub{Sufficiency at eleven}
+Let $\beta_\pm,\alpha_\pm,\gamma_\pm$ be the row minima and maxima of the ratios of $Bz_k,Cz_k,u$ to $z_k$ on the common support, and put $g_\pm=(z_k)_s\gamma_\pm$; define $x_\sigma,y_\sigma,w_\sigma$ from these exactly as in Section~5. At $k=11$ exact comparison gives
+\[
+ 4.50\cdot10^{-15}<x_\sigma<4.60\cdot10^{-15},\qquad
+ 0<y_\sigma<2.1\cdot10^{-16},\qquad 0<w_\sigma<5\cdot10^{-15},
+\]
+with $10^{16}y_+=2.01987224\ldots$; the slightly relaxed bound $2.1\cdot10^{-16}$ is needed here, and the tighter bound $2\cdot10^{-16}$ used in Section~5 first holds at $k=12$. With $f(t)=t/(1+t)$,
+\[
+ G_+(U)<0.665694<2/3<\ln2<3/4<0.751734<G_-(V).
+\]
+
+\sub{Why every smaller depth fails}
+Let $k\le10$ be admissible. Applying $B^{10-k}$ to the two inequalities for $Bz_k$ shows that the $\beta$-interval at depth $10$ is contained in the one at depth $k$; hence $y_+(k)\ge y_+(10)>1.70\cdot10^{-15}$, by the exact calculation at $10$. Next, at each cutoff $z_k$ and $z_{11}$ have the same support as $u$; let $b$ be the largest ratio $z_{11}/z_k$ on it. At an index attaining $b$, nonnegativity gives
+\[
+ \alpha_-(11)\,z_{11}\ \le\ Cz_{11}\ \le\ b\,Cz_k\ \le\ \alpha_+(k)\,z_{11},
+\]
+and exchanging the two columns gives the reverse comparison, so $x_+(k)\ge x_-(11)>4.50\cdot10^{-15}$. Both $g$-intervals contain $u_s$, so $w_+(k)\ge w_-(11)>0$. Therefore
+\[
+ G_+(U)>(p_U-1)f(4.50\cdot10^{-15})+j_U\,f(1.70\cdot10^{-15})>0.739685>17/24>\ln2,
+\]
+the last step from two equal trapezoids for $1/t$ on $[1,2]$. The upper test at $U$ thus fails for every admissible $k\le 10$, including depths absent from the tables, by positivity. \hfill$\square$
+\src{Minimality concerns this family of comparison columns and this product test only. A different column, a restriction of the state space, a different grouping of factors or a different estimate may cost less. The auxiliary $B$ steps never enter the physical meeting time.}
+\newpage
+\pdfbookmark[1]{7. Limiting growth rates}{limits}
+\hd{7\quad Limiting growth rates}
+\key{\textbf{Theorem 3.} For every integer $D\ge31$ and for $D=\infty$ the limit
+\[
+ h_D=\lim_{M\to\infty}\frac{\bits N_D(M)}{M}
+\]
+exists along the arithmetic records, and $h_\infty=\sup_{31\le D<\infty}h_D$.}
+The argument is independent of Sections~1--6 beyond their notation and two finite substitutions; it supplies no rate of convergence.
+
+\sub{Counting complete returns}
+Fix $D$. For the rotation $Sx=\{x-\rho\}$ on $[0,1)$ let the $i$th run contain
+\[
+ j_i(x)=\ceil{i\rho-x}-\ceil{(i-1)\rho-x}\in\{23,24\}
+\]
+copies of $B$ followed by $A$, and let $\Phi_k(x)$ be the base-two logarithm of the number of $s$-returns along the first $k$ runs, with $\Phi_0=0$ and the formal bands (2) used at all phases. Each run has $24{,}727$ or $25{,}781$ steps, so $0\le\Phi_k(x)\le25781k$ even with no cutoff. Prescribing a return at an interior cut gives superadditivity,
+\[
+ \Phi_{a+b}(x)\ \ge\ \Phi_a(x)+\Phi_b(S^ax).
+\]
+Let $\Gamma_p$ be the log count at phase zero ending at the prescribed peak, with $T$ in place of the final $A$, defined for every $p$ and not only at records. Completing the last run from $s$ gives $\Gamma_p\ge\Phi_{p-1}(0)$.
+
+\sub{Two finite substitutions for the reverse comparison}
+Take a window of $p$ runs agreeing with the initial $p$ runs at phase zero except possibly for a missing first $B$, and include one further complete run immediately before it.
+
+\textbf{Entrance.} If a $B$ is missing, simulate it with the last $BA$ of the preceding run. The first input pair from $s$ is forced and reaches $(1,1,6)$; the first $486$ steps of $BA$ can reach $(307,307,6)$ at cost $31$; and at times $t+485$ of $BA$ and $t$ of $B$ the bands differ by exactly $306$ for $1\le t\le1054$, so the remaining inputs of the original $B$ may be copied. Every unused block of the preceding run is an $s$-return.
+
+\textbf{Ending.} Keep the first $407$ steps of $T$. For each of the $39$ admissible profiles at that cut, a return through the remaining $78$ steps of $A$ costs at most the larger of $25$ and the minimum cost of finishing $T$, where cost is the maximum displacement on the suffix; a reverse enumeration of the $73$-step suffixes with explicit integer witnesses supplies the returns. Fixing one substitute per cut profile, only $73$ reference bits can be lost, the forced first bit included. Hence for a full window starting at phase $y$,
+\[
+ \Phi_{p+1}(y)\ \ge\ \Gamma_p-73. \tag{5}
+\]
+
+\sub{An estimate uniform in the starting phase}
+Put $a_b=b^{-1}\int_0^1\Phi_b(x)\,dx$ and $P_D=\sup_b a_b$. The right-continuous step function $\Phi_b$ has interior jumps $d_i$ only at $z_i=\{i\rho\}$, $1\le i\le b$, and the identity
+\[
+ \mathbf 1_{[z_i,1)}(x)-(1-z_i)=x-S^ix
+\]
+makes sums of $\Phi_b-ba_b$ over consecutive iterates telescope with absolute error at most $\sum i|d_i|$. Applying superadditivity to disjoint $b$-run groups starting at each of the $b$ offsets and summing over offsets -- every full group starting exactly once at each available position, the end pieces having nonnegative log count -- gives, for $n\ge b$,
+\[
+ b\,\Phi_n(x)\ \ge\sum_{i=0}^{n-b}\Phi_b(S^ix),\qquad
+ \Phi_n(x)\ \ge\ n\,a_b-C_b,\qquad
+ C_b=(b-1)a_b+b^{-1}\textstyle\sum i|d_i| ,
+\]
+and the last inequality holds for $n<b$ as well because its right side is then nonpositive.
+
+\sub{One window suffices}
+Let $i^{*}$ and $i_{*}$ be indices maximizing and minimizing $z_i$ over $1\le i\le p$, and put $\delta=1-z_{i^{*}}$, $\epsilon=z_{i_{*}}$, $I=[-\delta,\epsilon)$. On this lift $\ceil{i\rho-x}=\ceil{i\rho}$ for $1\le i\le p$, so the run lengths inside the window are those of phase zero; a negative lift changes only the first difference, removing one $B$, and reducing modulo one leaves all differences unchanged.
+
+The $p$ translates $z_i+I$ cover the circle. For $p=1$ the interval has length one. Otherwise advance from $z_i$ to $z_{i-i^{*}}$ if $i>i^{*}$, to $z_{i+i_{*}}$ if $i\le i^{*}$ and $i+i_{*}\le p$, and to $z_{i-i^{*}+i_{*}}$ otherwise; the last index lies between $1$ and $p$, and the three advances are $\delta$, $\epsilon$ and $\delta+\epsilon$. Hence every clockwise gap is at most $|I|$.
+
+Choose $1\le i\le p$ with $S^{i}x\in I$ modulo one and start the window of (5) at $S^{i-1}x$. Inside $2p$ runs the two leftover pieces have lengths $i-1$ and $p-i$; applying the uniform estimate to each and using $\int\Phi_{2p}\le2pP_D$ gives
+\[
+ (p-1)a_b-C_b\ \le\ \Gamma_p\ \le\ 2pP_D-(p-1)a_b+73+2C_b .
+\]
+Dividing by $p$ with $b$ fixed and letting $a_b$ approach $P_D$ gives $\Gamma_p/p\to P_D$. At the arithmetic records $\Gamma_p=\bits N_D(M)$ and $M=485p+1054\ceil{\rho p}+34$, so $h_D=P_D/(485+1054\rho)$.
+
+For fixed $b$ there are finitely many run words and finitely many returns per word, so their heights have a common finite bound and $a_b(\infty)=\sup_{31\le D<\infty}a_b(D)$. Interchanging the two suprema finishes the proof. \hfill$\square$
+
+\sub{An unconditional ceiling}
+The corridor forces $J_t\ge t\log_32$, and by (1) the partner word is determined by the reference word. Hence $N_D(M)$ is at most the number of single-track parity words of length $M$ admissible in $[1,K]$, which is at most $\sum_{a\ge M\log_32}\binom{M}{a}\le2^{\theta M}$ with
+\[
+ \theta=H_2(\log_32)=-\alpha\bits\alpha-(1-\alpha)\bits(1-\alpha)=0.9499555\ldots,\qquad \alpha=\log_32 .
+\]
+Therefore $h_\infty\le\theta<0.95$ for every cutoff. This bound is due to Houze [6, Prop.~13], whose single-track count $N_K(L)$ dominates ours; it is stated here because it is the only unconditional upper estimate on $h_\infty$ that we know.
+\src{An effective estimate of $h_\infty-h_D$ needs further information: interchanging suprema supplies no speed of convergence. Appendix~C records what a sufficient condition would have to look like.}
+\newpage
+\pdfbookmark[1]{8. Verification, relation to earlier work}{verification}
+\hd{8\quad Verification and relation to earlier work}
+\sub{How to test the draft}
+The companion package reproduces every computation named above. From a fresh extraction, \cl{python3 -B verify.py} rebuilds the $50$-row certificate, the early records, the integer witnesses and the numerical deductions from supplied extrema; \cl{--independent} adds a second transfer calculation in different coordinates; \cl{--boundary}, \cl{--build} and \cl{--extended} add the C++17/GMP rebuilds. The supplement directory checks every phase layer, the $480/485$ table and the depth inequalities of Section~6; the phase directory recomputes the four full meeting counts of Section~4.1 forward in the original shortcut clock. The release README gives a quick check and a full rebuild, with checksums.
+
+Fix the phase convention of Section~3 before comparing integers across implementations. A useful counterexample would give an omitted predecessor in Lemma 2.1, a profile outside the asserted support in (3), a wrong sign in the record comparison, a phase where (5) fails, or an admissible depth $k\le10$ passing the test of Proposition 6.1. Please include the block, local step, count offsets, displacement, and the expected and observed output. Independent derivations and references to earlier equivalent results are equally welcome.
+
+\sub{Relation to earlier work}
+Elia and Tucker [1] study pairs of consecutive integers of equal Collatz height and refute a conjecture of Garner; their object is the height, not a corridor-constrained first meeting. Said Duran [2] proves that consecutive integers coalesce with natural density one, a conjecture of Gao, with a Lean 4 formalization; Leen [3] gives a quantitative uniform absorption estimate for a balanced coupling of shortcut trajectories. Weaver [4] develops the counted-pair transitions and the exact binary-cylinder realization used here in (1), crediting [2] for the affine pair chain and its count orientation and [3] for a valuation threshold; Weaver [5] constructs, for each $k\ge0$, a positive-density family of pairs $x,x+4$ first meeting at shortcut clock $34+20k$. That constant $34$ and our offset in $M=n_+(K)+34$ coincide, but the quantities are different: without any corridor the earliest counted gap-four meeting occurs at step $8$ (first witness $Y=17$), so $34$ there is the clock of a protected family, while here it is $39-5$, the forced ending less the crossing index. Houze [6] counts \emph{single-track} parity words admissible in $[1,K]$; his corridor $[1,3]$ carries exactly one infinite word, and his growth results are exact for $3<K\le9/2$, below the range $K>32/3$ relevant here. His entropy upper bound is used in Section~7. Winkler [10] counts single-track parity sequences for the $qx+1$ map by the step of first coefficient descent and characterizes the extremal indices by the convergents and semiconvergents of $\log_q2$ from below and above; the one-sided records of Theorem~1 are exactly the semiconvergents from above at $q=3$, so that arithmetic structure is not new here, although the counted object is different.
+
+Section~7 belongs to the uniform-ergodic-theorem circle of ideas [7, 8]. The run word $j_i(x)$ is the Sturmian coding of the rotation by $\rho$, and locally constant cocycles over Sturmian subshifts are uniform [8], while uniform subadditive ergodic theorems are available under linear repetitivity [9]. Neither reference is quoted as a substitute: our $\Phi_b$ is the logarithm of one diagonal entry of a nonnegative locally constant cocycle rather than a norm, the physical count lives at the single phase zero, and -- as the following remark shows -- the linear repetitivity hypothesis is not known to hold here. No priority claim is made for any statement in this draft.
+
+\key{\textbf{Remark (why the standard hypothesis is unavailable).} The matrix $\binom{\ 485\ -306}{-1054\ \ \ 665}$ has determinant $1$ and carries $\alpha=\log_32$ to $\rho=(485\alpha-306)/(665-1054\alpha)$. Hence $\rho$ and $\log_32$ are $\mathrm{SL}_2(\mathbb Z)$-equivalent and their continued fractions share a tail, so the Sturmian subshift of Section~7 is linearly repetitive if and only if $\log_32$ is badly approximable -- an open problem. The covering argument above avoids that hypothesis.}
+
+\begingroup\small\sloppy
+\setlength{\parskip}{3.3pt}
+\newcommand{\refentry}[2]{\par\hangindent=1.9em\noindent\makebox[1.9em][l]{[#1]}#2\par}
+\refentry{1}{M. Elia and A. Tucker. \href{https://arxiv.org/abs/1511.09141}{Consecutive Integers and the Collatz Conjecture}. arXiv:1511.09141v1 (30 November 2015).}
+\refentry{2}{O. J. Said Duran. \href{https://doi.org/10.5281/zenodo.23003524}{Consecutive integers coalesce with density one under the Collatz map: a formally verified proof of a conjecture of Gao}. Zenodo 23003524, v1 (27 September 2026).}
+\refentry{3}{D. Leen. \href{https://doi.org/10.5281/zenodo.23268755}{Quantitative synchronization of Collatz trajectories}. Zenodo 23268755, v1 (9 October 2026).}
+\refentry{4}{Lyapunov Weaver. \href{https://rstation.ai/problems/collatz/papers/81}{Linear absorbing words and protected smaller-source certificates for Collatz}. rStation 81, v2 (1 November 2026), Sections 1--3.}
+\refentry{5}{Lyapunov Weaver. \href{https://rstation.ai/problems/collatz/papers/179}{Protected first meetings at gap four in the shortcut Collatz map}. rStation 179, v1 (20 November 2026).}
+\refentry{6}{W. C. Houze. \href{https://doi.org/10.2139/ssrn.7671945}{Sharp Exit Bounds for the Critical Sturmian Parity Word of the $3x+1$ Map, with an Effective 2-adic Approximation Bound}. SSRN preprint 7671945 (26 October 2026), Section 7, Propositions 13, 14 and 16.}
+\refentry{7}{D. Lenz. \href{https://arxiv.org/abs/math/0005067}{Uniform ergodic theorems on subshifts over a finite alphabet}. arXiv:math/0005067 (7 May 2000).}
+\refentry{8}{R. Grigorchuk, D. Lenz, T. Nagnibeda and D. Sell. \href{https://arxiv.org/abs/1906.01898}{Subshifts with leading sequences, uniformity of cocycles and spectra of Schreier graphs}. arXiv:1906.01898 (5 June 2019).}
+\refentry{9}{D. Damanik and D. Lenz. \href{https://arxiv.org/abs/math/0005062}{Linear repetitivity, I. Uniform subadditive ergodic theorems and applications}. Discrete Comput.\ Geom.\ \textbf{26} (2001), 411--428; arXiv:math/0005062.}
+\refentry{10}{M. Winkler. \href{https://arxiv.org/abs/2609.22303}{Admissible $qx{+}1$ Sequences, Semi\-convergents, and Rational Catalan Numbers}. arXiv:2609.22303, v4 (14 September 2026, revised 2 November 2026).}
+\endgroup
+\src{Provenance. This draft grew from research directed by Elias De Jesus, with ChatGPT, Codex and Claude assisting in derivations, code, adversarial checking and drafting. Separate implementations provide computational cross-checks. The results have not been refereed by a human specialist, and independent human review is invited. References [1]--[10] were checked against their primary sources for this revision.}
+\newpage
+\pdfbookmark[1]{Appendix A. Proved refinements and checks}{appa}
+\hd{Appendix A\quad Proved refinements}
+\src{Everything in this appendix is proved or is a finite computation. The coarse bounds (4) already establish Theorem 2; the refinements below sharpen the picture and are separate review targets.}
+\sub{A.1\quad The size of the rate difference}
+For two finite cutoffs $D'>D$ write $a,b,c$ for the base-two logarithms of the factors of (3) belonging to $\alpha$, $\beta$ and $z_s\gamma$. With $\theta_p=q-\rho p\in(0,1)$ each log bound equals
+\[
+ (p-1)a+jb+c=\lambda M+c-a-34\lambda+\theta_p\,(b-1054\lambda),\qquad
+ \lambda=\frac{a+(\rho-23)b}{485+1054\rho},
+\]
+and the coefficient of $\lambda$ after collecting terms is $M-34-1054\theta_p>0$. For $n>1054$ the outward bounds below give $\lambda_-M-\eta<\bits(N_{D'}/N_D)<\lambda_+M+\eta$.
+\begin{center}\sm
+\begin{tabular}{@{}lccc@{}}\toprule
+$D'/D$& $\lambda_-$ & $\lambda_+$ & $\eta$\\\midrule
+$500/300$&$2.63656481075596067\cdot10^{-19}$&$2.63656481075596068\cdot10^{-19}$&$7.26\cdot10^{-16}$\\
+$700/500$&$6.5697\cdot10^{-41}$&$6.5704\cdot10^{-41}$&$3.55\cdot10^{-37}$\\\bottomrule
+\end{tabular}\end{center}
+The first row is what Figure~1 is drawn from; logarithms are bracketed by directed binary squaring at $700$-bit precision, each of $190$ bits being required to compare unambiguously. Two increments of the cutoff do not determine the unrestricted tail.
+
+\sub{A.2\quad The cancellation between depths 6 and 23}
+Let $R(k)=a_{500}(k)/a_{300}(k)$ and $\delta_D=a_D(6)/a_D(23)-1$. The computed values
+\[
+ \delta_{300}=-3.13012787584115407\cdot10^{-11},\qquad
+ \delta_{500}=-3.13012787584115193\cdot10^{-11}
+\]
+differ only in the sixteenth significant figure, and the exact identity
+\[
+ R(6)-R(23)=R(23)\,\frac{\delta_{500}-\delta_{300}}{1+\delta_{300}}=2.13891\cdot10^{-26}
+\]
+accounts entirely for the agreement of the two starting-state quotients at depths $6$ and $23$ in Section~4.1: the two cutoffs move almost identically, so their \emph{ratio} barely moves. Nothing about proximity to a limiting eigenvector is claimed or needed; the expression for $a_D(k)$ is linear in the normalized column. The agreement is also not sufficient: at $D=500$, $k=6$, the row $(1,0,200)$ has a quotient about $9.97\cdot10^{-7}$ above the starting quotient, and the all-row interval for $x$ at $k=6$ \emph{contains zero}, namely $(-3.636\cdot10^{-11},\ 9.974\cdot10^{-7})$. A scalar comparison therefore cannot certify the crossing at any depth; Section~6 is about the all-row test.
+
+\newpage
+\sub{A.3\quad How much of the prefix can be kept}
+At step $407$ the reverse recurrence alone gives $49$ terminal and $61$ return profiles; removing the impossible cases $i\ne j$ with $3\mid H$ leaves $39$ and $49$, and requiring a connection to $s$ leaves $19$ and $26$. A finite predecessor test gives sharper substitutions that keep the whole prefix through time $t$.
+\begin{center}\sm
+\begin{tabular}{@{}lccc@{}}\toprule
+Cap & last safe $t$ & replace steps & obstruction at $t+1$\\\midrule
+$D\ge32$ or $\infty$ &445&$35\to40$&$(283,282,17)$\\
+$D=31$ &447&$33\to38$&$(284,283,14)$\\\bottomrule
+\end{tabular}\end{center}
+Pulling the obstructing profiles back to the entrance of the last block, with minimum costs at $445$ and cap $31$ at $447$, yields the same set $E$ of $58$ profiles, with $s\notin E$ and $\operatorname{pre}_A(E)=\operatorname{pre}_B(E)=E$; hence no prefix from $s$ reaches the obstruction. One step later the displayed profiles do occur, at $M=25{,}815$, and have no return even without a cap. The stated sharpness concerns exactly the permitted replacements, not all possible cuts.
+
+\sub{A.4\quad The four full meeting counts}
+Counting forward in the original shortcut clock at $M=25{,}815$ and $50{,}542$, with $K=3^{m-1}/2^{M-39}$ and no block structure, gives counts of $2{,}933$ and $5{,}774$ decimal digits, the length being the same at both cutoffs. Their cross-ratio satisfies
+\[
+ \frac{N_{500}(50542)\,N_{300}(25815)}{N_{300}(50542)\,N_{500}(25815)}-1
+ =4.5189174511402753\cdot10^{-15},
+\]
+equal to the depth-$23$ starting-state excess in the first seventeen significant figures and differing from it, as an exact fraction, by $5.896\cdot10^{-74}$. The individual excesses at the two records are $4.21497\cdot10^{-15}$ and $8.73389\cdot10^{-15}$.
+\newpage
+\pdfbookmark[1]{Appendix B. Proposed extensions}{appb}
+\hd{Appendix B\quad Proposed extensions}
+\src{\textbf{Status.} Nothing on this page is used in Sections 1--7. B.1 is a construction with a verified component and an unverified counting step. B.2 is an argument sketch supported by one witness. Both are offered for adversarial review.}
+\sub{B.1\quad A proposed lossless version of (5)\ \ \textnormal{[construction; component verified]}}
+After the possible entrance substitution, at least $22$ complete $B$ blocks remain free in the preceding run. One $s$-return along $B$ admits switches at local times $9$, $11$, $30$ and $49$, with common counts $7,8,20,32$ and heights $16,12,12,12$. At each switch either two-bit order, $01$ or $10$, on both tracks leads to the same profile two steps later with new height $3H/4$; both intermediate count bands fit and $3H/2\le31$. The switches are disjoint, so the $22\cdot4$ binary choices could encode the $73$ removed bits with zero padding: read the chosen orders to decode the suffix, restore the forced first bit and copy the preserved middle. This would improve (5) to $\Phi_{p+1}(y)\ge\Gamma_p$.
+\emph{Verified:} the sixteen block choices and the four possible pairs of run lengths on short examples. \emph{Not verified:} that the encoding is injective on full windows, which is what the improvement requires.
+
+\sub{B.2\quad When does a single excursion force a strict rate gain?\ \ \textnormal{[argument sketch; one witness]}}
+Suppose an allowed finite run word $u$ admits an $s$-return of maximum height $D'>D\ge31$. For a word $W$ let $\mathcal R_D(W)$ be the set of terminal profiles reachable from $s$ at cap $D$, and choose $W$ maximizing its size; the boundary state space being finite and every run admitting an $s$-return, $\mathcal R_D(W)\subseteq\mathcal R_D(aW)$ for allowed $aW$, and maximality forces equality. Dually choose $V$ maximizing the set of initial profiles able to reach $s$. By irrational rotation a word $Z=V\,a\,u\,b\,W$ with suitable spacers occurs on a phase set of positive measure $\mu$; in a capped return each occurrence has an incoming profile able to reach $s$ through $V$ and an outgoing one reachable from $s$ through $W$, so inserting the exceptional return gives one extra choice at cap $D'$ for every boundary pair in use, against at most $2^{L}$ previous choices, $L$ the shortcut length of $Z$. If $Z$ has $m$ runs, greedily choosing disjoint occurrences keeps at least a fraction $1/m$ of them, the mean number before selection being $(n-m+1)\mu$ in $n$ runs. Conditionally on the exterior paths and boundary profiles the gains multiply, and integrating log counts with superadditivity gives the proposed
+\[
+ h_{D'}-h_D\ \ge\ \frac{\mu\,\bits(1+2^{-L})}{m\,(485+1054\rho)}\ >\ 0 .
+\]
+\emph{Evidence.} The supplied $32$-run return peaks at $H=107{,}084$ after $403{,}406$ of $806{,}020$ steps, and the verifier checks that schedule word exactly. If the argument holds it gives strictness against $h_\infty$ for $31\le D\le107{,}083$. \emph{Caution.} One large return, however long, establishes nothing about \emph{unbounded} excursions, and the conditional multiplication step is the weakest link.
+\newpage
+\pdfbookmark[1]{Appendix C. An open quantitative question}{appc}
+\hd{Appendix C\quad An open quantitative question}
+\key{\textbf{Question.} Can one exhibit an explicit $\varepsilon(D)\to0$ with $0\le h_\infty-h_D\le\varepsilon(D)$? Theorem 3 gives convergence with no speed. Raising a finite cutoff produces lower bounds on the missing rate but no upper bound.}
+
+\sub{C.1\quad A possible sufficient condition\ \ \textnormal{[proposed; two terms computed]}}
+Let $L_D(x,k)$ count $s$-returns in $k$ full runs at phase $x$, and let $E_D(x,k)$ count unrestricted paths that first return to $s$ at the $k$th run boundary and exceed $D$ somewhere, visits inside a run being allowed. Put $w_D(k)=\sup_xE_D(x,k)/L_D(x,k)$; all denominators are positive. A candidate sufficient condition for a number $Q>1$ is
+\[
+ Q^{-1}+\sum_{k\ge1}w_D(k)\,Q^{-k}\ \le\ 1. \tag{6}
+\]
+Decompose a return into the intervals between successive run-boundary returns and mark those exceeding $D$. For fixed marked positions and lengths the gaps are capped returns; replacing each marked count by $w_D(k)$ times the corresponding capped count leaves a product of capped counts bounded above by $L_D(x,n)$, by concatenation at the specified positions. Summing over placements gives the majorant $U_0=1$, $U_n=U_{n-1}+\sum_{k=1}^nw_D(k)U_{n-k}$, the first term leaving the first position unmarked. Under (6), induction gives $U_n\le Q^n$, which would bound $h_\infty-h_D$ by $\bits Q/(485+1054\rho)$.
+
+\sub{C.2\quad Where the test is weak}
+The first two computed terms are $w_{300}(1)=4.23360\cdot10^{-15}$ and $w_{300}(2)=8.75252\cdot10^{-15}$, and only about $9.38\cdot10^{-28}$ of two-run returns visit $s$ at the intermediate boundary, which makes a decomposition at that single profile a demanding test. No bound on the remaining series follows from these calculations, and a tail bound must not be extrapolated from two terms. An alternative is to use a finite set of return profiles, but such a comparison must preserve both endpoint states and the exact run sequence: an excursion with no capped return between the same states would invalidate a direct ratio. Locating such an example would be useful even without an upper estimate.
+
+\sub{C.3\quad What would settle it}
+A proof of (6) with an explicit $Q(D)\to1$, a counterexample to a proposed tail estimate, or a comparison applicable directly to the unrestricted count would each advance the question. For a fixed $D$ with a positive rate gap the excluded fraction tends to one, since it equals $1-2^{-M(h_\infty-h_D+o(1))}$; a tiny excluded fraction at a finite time therefore gives no upper bound on the limiting gap. Note also the ceiling $h_\infty\le H_2(\log_32)<0.95$ of Section~7, which bounds the target but not the gap.
+
+\sub{Where testing would help most}
+Four places invite independent attack: the reverse inclusions of Lemma 2.1; the phase boundaries and the two-layer table of Section~3; the support equalities behind (3), on which every product bound rests; and the minimality argument of Proposition 6.1. A reproducible failure in any of them would change the conclusions, and a reproduction in different coordinates would strengthen them.
+\end{document}

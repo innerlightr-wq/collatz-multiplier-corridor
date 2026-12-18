@@ -1,0 +1,13 @@
+D=300 B  min==max ? False   max/min-1 = 2.766e-84
+D=300 C  min==max ? False   max/min-1 = 2.766e-84
+D=300 T  min==max ? False   max/min-1 = 2.684e-84
+D=500 B  min==max ? False   max/min-1 = 2.891e-44
+D=500 C  min==max ? False   max/min-1 = 2.909e-44
+D=500 T  min==max ? False   max/min-1 = 2.436e-44
+
+alpha = log_3 2 = 0.63092975357145743709    H_2(alpha) = 0.94995552718833063481
+  L=  50  log2(sum_{a>=ceil(alpha L)} C(L,a))/L = 0.918561  <= H = 0.949956
+  L= 200  log2(sum_{a>=ceil(alpha L)} C(L,a))/L = 0.936224  <= H = 0.949956
+  L=1000  log2(sum_{a>=ceil(alpha L)} C(L,a))/L = 0.946675  <= H = 0.949956
+
+Earliest counted gap-four meeting with no corridor constraint: time 8 first witness Y = 17

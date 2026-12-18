@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Mathematical verification (discussion)
+    url: https://github.com/innerlightr-wq/collatz-multiplier-corridor/discussions
+    about: Questions about a proof, a definition or a theorem statement. Start here if you are not yet claiming an error.
+  - name: Open problems and verification priorities
+    url: https://github.com/innerlightr-wq/collatz-multiplier-corridor/blob/main/docs/open-problems.md
+    about: The prioritized list. Items A, B and C ask for independent reconstruction and are the highest-value contributions.
+  - name: Known limitations
+    url: https://github.com/innerlightr-wq/collatz-multiplier-corridor/blob/main/docs/known-limitations.md
+    about: What is not claimed, and which ingredients are reproduced rather than independently derived. Please read before reporting.

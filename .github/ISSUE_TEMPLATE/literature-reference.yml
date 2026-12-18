@@ -1,0 +1,55 @@
+name: Prior work or citation correction
+description: An equivalent earlier result, a missing reference, or an error in a citation.
+title: "[literature] "
+labels: ["literature", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No priority is claimed here for any statement. If something is prior art it will be credited;
+        that is a correction, not a dispute. Note that the one-sided record structure used in
+        Theorem 1 is already classical and is credited as such.
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Author, title, and a resolvable link (DOI preferred).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version you read
+      description: Version number, revision, or date. Different versions renumber results.
+    validations:
+      required: true
+  - type: input
+    id: locator
+    attributes:
+      label: Theorem, proposition or page number
+    validations:
+      required: true
+  - type: textarea
+    id: correspondence
+    attributes:
+      label: Correspondence of hypotheses
+      description: |
+        Please address each: the map used; the definition of a meeting; the start gap; whether the
+        corridor is imposed on one path or on both; what is optimized; the counting unit; and the
+        limiting quantity, if any.
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Did you read the primary source?
+      options:
+        - "Yes, the primary source in full"
+        - "Yes, the relevant section of the primary source"
+        - "No, a secondary citation of it"
+    validations:
+      required: true
+  - type: textarea
+    id: affects
+    attributes:
+      label: Which statement in the draft this concerns

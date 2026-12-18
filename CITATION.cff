@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the archived Zenodo deposit rather than the repository."
+title: "Earliest Collatz Meetings in a Shared Multiplier Corridor"
+abstract: >-
+  Two shortcut Collatz trajectories meet, in the sense studied here, when their values and their
+  cumulative odd-input counts first agree at the same step. The multiplicative coefficient on both
+  trajectories is required to lie between 1 and K at every prefix. A finite certificate excludes such
+  a meeting when K is at most 32/3. Just above that threshold the earliest meeting time is determined
+  by a one-sided rational approximation to log base 3 of 2. For starts four apart the paired parity
+  histories attaining that minimum are counted subject to a bound D on an integer displacement, and
+  the first admissible meeting time at which a bound of 300 retains less than half of what a bound of
+  500 allows is determined. The certificate compares finite integer products at two consecutive
+  arithmetic records; no trajectory is iterated. Nothing here bears on the convergence or divergence
+  of any particular Collatz orbit.
+type: article
+authors:
+  - family-names: "De Jesus"
+    given-names: "Elias"
+    orcid: "https://orcid.org/0009-0007-0190-9143"
+version: "0.3"
+date-released: "2026-12-18"
+doi: "10.5281/zenodo.25388902"
+license: CC-BY-4.0
+repository-code: "https://github.com/innerlightr-wq/collatz-multiplier-corridor"
+url: "https://doi.org/10.5281/zenodo.25388902"
+keywords:
+  - Collatz conjecture
+  - 3x+1 problem
+  - arithmetic dynamics
+  - Diophantine approximation
+  - Sturmian words
+  - symbolic dynamics
+  - entropy
+  - transfer matrices
+  - continued fractions
+  - computer-assisted proof
+  - reproducible mathematics
+preferred-citation:
+  type: article
+  title: "Earliest Collatz Meetings in a Shared Multiplier Corridor"
+  authors:
+    - family-names: "De Jesus"
+      given-names: "Elias"
+      orcid: "https://orcid.org/0009-0007-0190-9143"
+  year: 2026
+  doi: "10.5281/zenodo.25388902"
+  publisher:
+    name: Zenodo
+  notes: "Discussion draft v0.3, open for independent verification."

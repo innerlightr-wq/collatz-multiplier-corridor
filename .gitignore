@@ -1,0 +1,45 @@
+# LaTeX build products
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+
+# NOTE: verification/**/*.log and *.txt files are reference transcripts that the
+# verification suite compares against. They are tracked deliberately.
+
+# Compiled verification binaries and build directories
+build/
+*.o
+*.obj
+*.exe
+bounds
+boundary
+clock
+columns
+loops
+phase
+terminal
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Local scratch work that is not part of the public record
+scratch/
+tmp/
+*.local

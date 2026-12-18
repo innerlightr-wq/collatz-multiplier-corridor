@@ -1,0 +1,66 @@
+name: Mathematical objection or correction
+description: A counterexample, a wrong sign, a missing predecessor, or any error in a stated result.
+title: "[math] "
+labels: ["mathematics", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A short reproducible counterexample is the most valuable contribution to this draft.
+
+        **Before filing:** fix the phase convention of Section 3 — entry interval `[1, 1/r]` at a `B`
+        entrance and `[1/r, v/r]` at an `A` entrance, local clock restarted and baseline odd count
+        subtracted at every cut. Using one interval globally changes two of the 1,055 bands and moves
+        the comparison in its fifteenth significant figure. **If your numbers differ in the fifteenth
+        digit, this is almost certainly why.** Also compare exact fractions, not decimals: leading
+        decimals certify nothing here.
+  - type: input
+    id: location
+    attributes:
+      label: Exact location
+      description: Draft version and the precise section, theorem, lemma, proposition or equation number.
+      placeholder: "v0.3, Section 5, equation (4) — the upper bound on x"
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: The statement you believe is wrong
+      description: Quote it.
+    validations:
+      required: true
+  - type: textarea
+    id: your-result
+    attributes:
+      label: Your result, and why it conflicts
+      description: What you obtain instead, and the step at which the two diverge.
+    validations:
+      required: true
+  - type: textarea
+    id: trace
+    attributes:
+      label: Smallest reproducible trace
+      description: |
+        For a path, please give: starting gap, phase or arithmetic record, cutoff D, local step,
+        both count offsets, the displacement H, and the expected and observed next state.
+        For a transfer or support disagreement: the specific profile, its coordinates, and the block
+        that reaches it. Exact rationals as numerator/denominator pairs, please.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: What this would affect
+      description: Which other results depend on the statement, if your objection holds.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I fixed the phase convention of Section 3 before comparing integers.
+          required: true
+        - label: I compared exact fractions rather than rounded decimals.
+          required: true
+        - label: I have read docs/known-limitations.md and this is not already listed there.
+          required: true

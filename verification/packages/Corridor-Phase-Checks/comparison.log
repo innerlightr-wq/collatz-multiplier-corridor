@@ -1,0 +1,22 @@
+Checking enclosed raw integers. To regenerate them use --rebuild.
+first_difference 480 303 305 303 304
+k   local block intervals     single A interval
+ 0  4.0409602489395101E-15 4.0418233831051054E-15
+ 1  4.2399091388085275E-15 4.2332717676127397E-15
+ 6  4.5189174511616644E-15 4.4905460751187930E-15
+23  4.5189174511402753E-15 4.4905460750997958E-15
+local 1054-step denominator first and last 15 digits 168120020585815 717323928710786
+single 1054-step denominator first and last 15 digits 168120016935043 647904347944739
+Diagnostic linear substitution only, under the single interval
+k 0 U,V 0.585327 0.688525
+k 23 U,V 0.649052 0.763485
+Direct full-meeting cross-ratio minus one 4.5189174511402753E-15
+k 6 all-row x interval -3.6356428883969607E-11 9.9739258662229285E-7
+k 13 all-row x interval 4.5189174511402753E-15 4.5189178100378385E-15
+  G(U) endpoints rounded 0.65315171870349 0.65315179078382
+  G(V) endpoints rounded 0.76830755868923 0.76830764347789
+k 23 all-row x interval 4.5189174511402753E-15 4.5189174511402753E-15
+  G(U) endpoints rounded 0.65315171870349 0.65315171870350
+  G(V) endpoints rounded 0.76830755868923 0.76830755868923
+Checked against v0.2. All four integer meeting counts, 12 extrema and both initial weights agree exactly.
+Checks passed.

@@ -1,0 +1,112 @@
+% Self-contained source. Run pdflatex twice. The figure uses TikZ only.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.9in,bottom=.88in,footskip=30pt,headheight=16pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{152E43}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{soft}{HTML}{486072}
+\definecolor{line}{HTML}{D5DEDF}
+\definecolor{wash}{HTML}{EDF6F4}
+\definecolor{rust}{HTML}{A34222}
+\hypersetup{pdftitle={Phase sensitivity and the least comparison depth},pdfauthor={Elias De Jesus},colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}EARLIEST COLLATZ MEETINGS}
+\fancyhead[R]{\small\sffamily\color{soft}SUPPLEMENT TO v0.2}
+\fancyfoot[L]{\small\sffamily\color{soft}Elias De Jesus\qquad 18 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\footrulewidth}{.3pt}
+\renewcommand{\qedsymbol}{\ensuremath{\square}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\hd}[1]{{\noindent\color{ink}\sffamily\bfseries\fontsize{20.74}{23}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\sffamily\bfseries\large #1\par}\nobreak\vspace{-3pt}}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vspace{3pt}{\small\sffamily\color{soft}#1\par}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\bits}{\log_2}
+\newcommand{\cl}[1]{\texttt{#1}}
+\newcommand{\kt}{K_0}
+\newcommand{\sm}{\small\renewcommand{\arraystretch}{1.18}}
+\linespread{1.035}
+\begin{document}\color{ink}
+\pdfbookmark[1]{Phase sensitivity and cancellation}{phase}
+\hd{Phase sensitivity and the least comparison depth}
+{\large Elias De Jesus}\hfill{\sffamily\small\color{sea}Discussion supplement}
+\src{Companion to \emph{Earliest Collatz meetings in a shared multiplier corridor}, v0.2, Sections 3--5. We use its timing classification, transfer matrices and two adjacent record vectors.}
+
+\key{\textbf{Result.} For the fixed comparison in equation (3), eleven auxiliary $B$ blocks suffice to certify the first half-count crossing. Every smaller depth fails the upper test at the earlier record. The scheduled blocks and the meeting times remain unchanged.}
+
+\sub{Which interval belongs to which block?}
+For each path the multiplier at local step $t$ with odd count $j$ is $c3^j/2^t$, including the entry offset in $j$. Set $r=3^{306}/2^{485}$ and $v=3^{665}/2^{1054}$. Use $c\in[1/r,v/r]$ for $A$ and $c\in[1,1/r]$ for $B$. For an interval $[l,u]$, the common band requires
+\[
+ l3^j\ge2^t,\qquad u3^{j+1}\le32\cdot 2^t .
+\]
+Restart the local clock and subtract the baseline odd count at each block boundary. The state itself carries through. Extending the $A$ interval over the entire 1,054-step length of $B$ changes exactly two of the 1,055 bands.
+\begin{center}\sm
+\begin{tabular}{@{}clll@{}}\toprule
+Step & $B$ interval & Extended $A$ interval & Reason\\\midrule
+480 & $303,304,305$ & $303,304$ & $3^{305}/2^{480}=(32/3)r$\\
+485 & $307,308$ & $306,307,308$ & $3^{306}/2^{485}=r$\\\bottomrule
+\end{tabular}\end{center}
+At 480 the $B$ ceiling holds at equality for 305. The larger upper endpoint $v/r$ gives $(32/3)v>32/3$, excluding that count. At 485 the $A$ lower endpoint instead permits 306.
+
+\sub{Why can the starting ratio look stable?}
+For cutoff $D$, let $s=(0,0,4)$, $C=B^{23}A$, $z_k=B^ke_s$ and $a_D(k)=(Cz_k)_s/(z_k)_s$, with matrices taken at $D$. Normalize $z_k$ by its starting entry. The resulting expression for $a_D(k)$ is linear in that normalized column. There is no general quadratic error estimate from a Rayleigh quotient here.
+
+Put $R(k)=a_{500}(k)/a_{300}(k)$ and $\delta_D=a_D(6)/a_D(23)-1$. The computed changes are
+\[
+ \delta_{300}\simeq-3.13012787584115407\cdot10^{-11},\qquad
+ \delta_{500}\simeq-3.13012787584115193\cdot10^{-11}.
+\]
+They cancel almost completely in the ratio, by the exact identity
+\[
+ R(6)-R(23)=R(23)\frac{\delta_{500}-\delta_{300}}{1+\delta_{300}}
+ \simeq 2.13891\cdot10^{-26}.
+\]
+At $D=500$ and $k=6$, the row $(1,0,200)$ still has a quotient about $9.97\cdot10^{-7}$ above the starting quotient in relative terms. These are finite comparisons. They do not estimate the distance to a limiting eigenvector.
+\newpage
+\pdfbookmark[1]{The least comparison depth}{depth}
+\hd{Eleven blocks suffice for the product test}
+Fix the same reachable set at each cutoff as in Section 4 of the draft. Hold $C=B^{23}A$ and $u=B^{23}t$ fixed. Only $z_k=B^ke_s$ changes. We use a common integer $k\ge0$ for the two cutoffs, require $(z_k)_s>0$, and require $Bz_k,Cz_k,u$ each to have the support of $z_k$. Denote the row minima and maxima of their ratios to $z_k$ by $\beta_\pm,\alpha_\pm,\gamma_\pm$, respectively. Write $g_\pm=(z_k)_s\gamma_\pm$.
+
+With $\sigma\in\{-,+\}$ and $-\sigma$ the opposite sign, define
+\[
+ 1+x_\sigma=\frac{\alpha_{500,\sigma}}{\alpha_{300,-\sigma}},\quad
+ 1+y_\sigma=\frac{\beta_{500,\sigma}}{\beta_{300,-\sigma}},\quad
+ 1+w_\sigma=\frac{g_{500,\sigma}}{g_{300,-\sigma}}.
+\]
+The product test bounds $\ln(N_{500}/N_{300})$ by
+\[
+ L_\sigma=(p-1)\ln(1+x_\sigma)+j\ln(1+y_\sigma)+\ln(1+w_\sigma).
+\]
+It seeks $L_+(U)<\ln 2<L_-(V)$. The record data from Section 5 are
+\begin{center}\sm
+\begin{tabular}{@{}lrrr@{}}\toprule
+ & Meeting time $M$ & $p-1$ & $j$\\\midrule
+$U$ & $3{,}573{,}963{,}900{,}593{,}284{,}477$ & $142013899685662$ & $59189945982823$\\
+$V$ & $4{,}204{,}082{,}146{,}118{,}949{,}242$ & $167052079085105$ & $69625603967299$\\\bottomrule
+\end{tabular}\end{center}
+
+\sub{Sufficiency at eleven}
+The exact comparisons at $k=11$ give $4.50<10^{15}x_\sigma<4.60$, $0<10^{16}y_\sigma<2.1$ and $0<10^{15}w_\sigma<5$. Here $10^{16}y_+\simeq2.01987224$. The tighter bound of 2 used in the draft holds at $k=12$. Using $f(t)=t/(1+t)\le\ln(1+t)\le t$ gives
+\[
+ L_+(U)<0.665694<2/3<\ln 2<3/4<0.751734<L_-(V).
+\]
+All factors exceed one, so both bounds grow with $p$ as required in Section 5.
+
+\sub{Why every smaller depth fails this test}
+Take any admissible $k\le10$. Applying $B^{10-k}$ to the two inequalities for $Bz_k$ shows that the $\beta$ interval at 10 lies inside the interval at $k$. Thus $y_+(k)\ge y_+(10)>1.70\cdot10^{-15}$ by the exact calculation at 10.
+
+At each cutoff, $z_k$ and $z_{11}$ have the same support as $u$. Let $b$ be the largest ratio $z_{11}/z_k$ there. At an index attaining $b$, nonnegativity gives
+\[
+ \alpha_-(11)z_{11}\le Cz_{11}\le bCz_k\le\alpha_+(k)z_{11}.
+\]
+Exchanging the columns gives the other comparison. Hence $x_+(k)\ge x_-(11)>4.50\cdot10^{-15}$. Both $g$ intervals contain $u_s$, so $w_+(k)\ge w_-(11)>0$. Consequently
+\[
+ L_+(U)>(p_U-1)f(4.50\cdot10^{-15})+j_U f(1.70\cdot10^{-15})
+ >0.739685>17/24>\ln 2 .
+\]
+The last bound follows from two equal trapezoids for $1/t$ on $[1,2]$. Minimality concerns only this family of columns and this product test. \hfill$\square$
+\src{The companion code checks the rational inequalities and the support conditions. The draft's AI assistance disclosure applies. Independent review is invited.}
+\end{document}

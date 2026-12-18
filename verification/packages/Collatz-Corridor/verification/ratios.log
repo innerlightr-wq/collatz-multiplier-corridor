@@ -1,0 +1,18 @@
+cap 300 B counts 23 0 maximum before cutoff 6461 first return over cap / all capped 4.0409602489395E-15
+cap 300 B counts 24 0 maximum before cutoff 6757 first return over cap / all capped 4.2336049442528E-15
+cap 300 B counts 23 23 maximum before cutoff 12923 first return over cap / all capped 8.5598777000798E-15
+cap 300 B counts 23 24 maximum before cutoff 13210 first return over cap / all capped 8.7525223953931E-15
+cap 300 B counts 24 23 maximum before cutoff 13210 first return over cap / all capped 8.7525223953931E-15
+w 300 1 4.2336049442528E-15
+w 300 2 8.7525223953931E-15
+cap 31 B counts 23 0 maximum before cutoff 6461 first return over cap / all capped 2.4856204762844E+683
+cap 31 B counts 24 0 maximum before cutoff 6757 first return over cap / all capped 3.5426199124568E+713
+cap 31 B counts 23 23 maximum before cutoff 12923 first return over cap / all capped 6.4252156771246E+1390
+cap 31 B counts 23 24 maximum before cutoff 13210 first return over cap / all capped 9.1575110588231E+1420
+cap 31 B counts 24 23 maximum before cutoff 13210 first return over cap / all capped 9.1575110588231E+1420
+w 31 1 3.5426199124568E+713
+w 31 2 9.1575110588231E+1420
+At the intermediate boundary of two runs the fraction returning to s is
+23 23 9.3849644152977E-28
+23 24 9.3849644152977E-28
+24 23 9.3849644152977E-28

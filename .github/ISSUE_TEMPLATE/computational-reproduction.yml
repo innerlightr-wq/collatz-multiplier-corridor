@@ -1,0 +1,67 @@
+name: Computational reproduction or verification failure
+description: A verification run that fails, disagrees, or will not build.
+title: "[repro] "
+labels: ["reproduction", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If your run merely *succeeds*, that is welcome too — please post it under
+        **Discussions → Independent computational reproduction** rather than as an issue.
+  - type: dropdown
+    id: which
+    attributes:
+      label: Which command
+      options:
+        - "verification/verify-all.py (quick)"
+        - "verification/verify-all.py --full"
+        - "a single check under verification/checks/"
+        - "a package entry point under verification/packages/"
+        - "an independent reimplementation of my own"
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Exact command
+      description: Including flags and the working directory.
+      placeholder: "cd verification && python3 -B verify-all.py --full"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system and version, Python version (`python3 -VV`), compiler version (`g++ --version`), GMP version.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What the documentation says should happen, quoted or referenced.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed result
+      description: Verbatim output. The smallest failing trace, please, not the entire log.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: exit
+    attributes:
+      label: Exit code
+      placeholder: "1"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I ran Python with assertions enabled (no -O flag).
+          required: true
+        - label: I ran from a fresh clone or a clean extraction, not a modified tree.
+          required: true

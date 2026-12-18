@@ -1,0 +1,32 @@
+Return B^0 A B^23 4.0418233831051054E-15
+  D 300 digits 2814 first and last 15 258755847326914 461562788524190
+  D 500 digits 2814 first and last 15 258755847326915 713415497614326
+Return B^23 A B^0 4.0409602489395101E-15
+  D 300 digits 2814 first and last 15 253896529486665 545052979469042
+  D 500 digits 2814 first and last 15 253896529486666 280689696234330
+Minimum over 24 placements at i = 23 4.0409602489395101E-15
+Return B^0 A B^24 4.2344680784183855E-15
+  D 300 digits 2935 first and last 15 307421715134187 690443577060828
+  D 500 digits 2935 first and last 15 307421715134189 979123082654156
+Return B^24 A B^0 4.2336049442527902E-15
+  D 300 digits 2935 first and last 15 301648474296294 546839822525920
+  D 500 digits 2935 first and last 15 301648474296296 526852823168896
+Minimum over 25 placements at i = 24 4.2336049442527902E-15
+Continuation length 0 excess 4.0409602489395101E-15
+Continuation length 1 excess 4.2399091388085275E-15
+Continuation length 2 excess 4.4318892792525096E-15
+Continuation length 3 excess 4.6245338282249905E-15
+Continuation length 4 excess 4.8046170389470495E-15
+Continuation length 6 excess 4.5189174511616644E-15
+Continuation length 11 excess 4.5189174511402753E-15
+Continuation length 23 excess 4.5189174511402753E-15
+D 300 profiles 317 weight at s 9.3849644152977266E-28 at (1,2,169) 1.6850699300497754E-1
+D 300 both starting-state quotients inside the respective extrema
+D 500 profiles 575 weight at s 9.3849644152977221E-28 at (1,2,169) 1.6850699300497752E-1
+D 500 both starting-state quotients inside the respective extrema
+Correction factor minus one 4.7795720220076334E-16
+Starting-state x and y 4.5189174511402753E-15 1.9264469531327939E-16
+Full meeting excess at 25815 4.2149711834315418E-15
+Full meeting excess at 50542 8.7338886345718362E-15
+Excess of full-count growth factors 4.5189174511402753E-15
+The two last comparisons are close but distinct as exact fractions.

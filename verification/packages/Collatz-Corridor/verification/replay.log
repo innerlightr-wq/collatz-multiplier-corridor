@@ -1,0 +1,8 @@
+Eight-step obstruction {31: (6, 7, 31), 159: (7, 6, 32)}
+Shift by (485,306) verified at every step 1 through 1054
+Two common orders 01/10 at 9 (7, 7, 16) to (8, 8, 12)
+Two common orders 01/10 at 11 (8, 8, 12) to (9, 9, 9)
+Two common orders 01/10 at 30 (20, 20, 12) to (21, 21, 9)
+Two common orders 01/10 at 49 (32, 32, 12) to (33, 33, 9)
+Verified 85 integer pairs and 39 short comparisons
+Four switches per B, 22 available copies, 88 bits for 73 inputs

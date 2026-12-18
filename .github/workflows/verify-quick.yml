@@ -1,0 +1,52 @@
+name: Verify (quick)
+
+# The lightweight suite: every checksum, every stored integer table, every transcript,
+# and the four independent checks. No compiler, no network, about ten seconds.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quick:
+    name: Quick verification (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Report environment
+        run: python3 -VV
+
+      - name: Archived manuscript is unchanged
+        run: |
+          echo "52c6efed8987f8943797a3d5b5ae842271e5e6df6bb131810f4273e6138131a3  paper/Collatz-Corridor-v0.3.pdf" \
+            | sha256sum --check --strict
+
+      - name: Quick verification suite
+        working-directory: verification
+        run: python3 -B verify-all.py
+
+      - name: Confirm a failure would be detected
+        working-directory: verification
+        run: |
+          # Corrupt one tracked transcript in a scratch copy and require a nonzero exit.
+          cp -a . "$RUNNER_TEMP/negative"
+          printf 'tampered\n' >> "$RUNNER_TEMP/negative/checks/records.log"
+          if (cd "$RUNNER_TEMP/negative" && python3 -B verify-all.py); then
+            echo "::error::the suite accepted a tampered transcript"
+            exit 1
+          fi
+          echo "a tampered transcript is correctly rejected with a nonzero exit code"

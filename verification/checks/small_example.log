@@ -1,0 +1,13 @@
+record (n,m) = (84,53)   M = n+34 = 118   K = 3^52/2^79 = 10.688963349772
+
+witness  Y = 128129178048304782687746634953723935
+         Z = Y - 4 = 128129178048304782687746634953723931  (117 bits)
+first counted meeting at t = 118, common value 234532296313163904932472712259968202, common odd count 75
+maximum |H| along the pair = 31   (the sharp optimal-history maximum is 31)
+peak coefficient = 3^52/2^79 = 10.688963349772 = K, attained at t = 79
+N_31(118) = 27000
+N_41(118) = 1177358
+N_300(118) = 1177358
+N_500(118) = 1177358
+
+The three cutoffs 300, 500, 700 therefore agree at this record, as the draft states.

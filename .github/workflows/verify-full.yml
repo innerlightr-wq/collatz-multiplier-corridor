@@ -1,0 +1,45 @@
+name: Verify (full rebuild)
+
+# The expensive suite: recompiles every C++17/GMP program and regenerates every raw integer,
+# including all transfer extrema, the phase counts, the four full-clock meeting counts and the
+# long one- and two-run tables. Manually triggered; roughly 10-20 minutes on a hosted runner.
+on:
+  workflow_dispatch:
+  schedule:
+    # Monthly drift check, on the first of the month at 04:17 UTC.
+    - cron: '17 4 1 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  full:
+    name: Full rebuild with C++17 and GMP
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install GMP with the C++ interface
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++ libgmp-dev libgmpxx4ldbl
+
+      - name: Report environment
+        run: |
+          python3 -VV
+          g++ --version | head -1
+          dpkg -s libgmp-dev 2>/dev/null | sed -n 's/^Version: /libgmp-dev /p'
+
+      - name: Archived manuscript is unchanged
+        run: |
+          echo "52c6efed8987f8943797a3d5b5ae842271e5e6df6bb131810f4273e6138131a3  paper/Collatz-Corridor-v0.3.pdf" \
+            | sha256sum --check --strict
+
+      - name: Full verification suite
+        working-directory: verification
+        run: python3 -B verify-all.py --full

@@ -1,0 +1,18 @@
+0 raw T,A 784 958 local T,A 575 705
+407 raw T,A 49 61 local T,A 39 49
+removed [(257, 258, 3), (257, 258, 6), (257, 258, 12), (257, 258, 15), (257, 258, 18), (258, 257, 6), (258, 257, 9), (258, 257, 12), (258, 257, 18), (258, 257, 21)]
+removed [(257, 258, 3), (257, 258, 6), (257, 258, 12), (257, 258, 15), (257, 258, 18), (257, 258, 24), (258, 257, 6), (258, 257, 9), (258, 257, 12), (258, 257, 18), (258, 257, 21), (258, 257, 24)]
+cost increases 20
+cost increases 16
+forward size, min, # at min 182 31 21
+445 raw T,A 39 28 local T,A 31 23
+Verified 58-state invariant and A,B loops
+407 cap None reachable 19 excluded 20 predecessor union 58
+407 cap None reachable 26 excluded 23 predecessor union 58
+407 all reachable T rows can return without cost increase
+445 cap None reachable 12 excluded 19 predecessor union 58
+445 cap None reachable 18 excluded 5 predecessor union 58
+445 all reachable T rows can return without cost increase
+447 cap 31 reachable 4 excluded 49 predecessor union 58
+447 cap 31 reachable 6 excluded 7 predecessor union 0
+447 all reachable T rows can return without cost increase
