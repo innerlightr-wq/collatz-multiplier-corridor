@@ -225,7 +225,7 @@ whole table with `python3 -B verification/checks/records.py`, which uses no inpu
 ```sh
 git clone https://github.com/innerlightr-wq/collatz-multiplier-corridor
 cd collatz-multiplier-corridor/verification
-python3 -B verify-all.py            # quick check,  ~10 s, Python 3.9+, no compiler
+python3 -B verify-all.py            # quick check,  ~10 s, Python 3.9.14+, no compiler
 python3 -B verify-all.py --full     # full rebuild, ~7 min, needs g++ (C++17) and GMP with gmpxx
 ```
 

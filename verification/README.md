@@ -15,13 +15,15 @@ anything, and both exit nonzero on the first mismatch. The last line is a single
 
 | | Quick check | Full rebuild |
 | --- | --- | --- |
-| Python | 3.9 or later, assertions enabled (do not pass `-O`) | same |
+| Python | 3.9.14 or later, assertions enabled (do not pass `-O`) | same |
 | C++ | not needed | `g++` with C++17, GMP and `gmpxx` headers and libraries |
 | Runtime | ~10 s | ~7 min on a modern desktop, longer in CI |
 | What it does | replays every stored integer table and transcript, reruns the four independent checks | additionally regenerates every raw integer from source, including all transfer extrema, the phase counts, the four full-clock meeting counts and the long one- and two-run tables |
 
 On Debian or Ubuntu the full rebuild needs `g++ libgmp-dev libgmpxx4ldbl`. The suite has been run on
-Linux with Python 3.14 and GCC 16; it uses only the standard library on the Python side.
+Linux with Python 3.14 and GCC 16, and in GitHub Actions on Python 3.9, 3.11, 3.12 and 3.13; it
+uses only the standard library on the Python side. The floor is 3.9.14 rather than 3.9.0 because
+the checks call `sys.set_int_max_str_digits`, which was backported in 3.9.14.
 
 ## Layout
 

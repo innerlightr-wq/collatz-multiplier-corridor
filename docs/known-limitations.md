@@ -98,7 +98,8 @@ clients, so that link must be spot-checked in a browser; Crossref independently 
   quantity*, smaller by a factor of about `10²⁷`, yet still reproduces the first three significant
   figures of the cross-cutoff ratio. Compare exact fractions.
 - The suite has been exercised on Linux with Python 3.14 and GCC 16, and in GitHub Actions on
-  `ubuntu-latest`. Other platforms are untested; the Python side uses only the standard library and
-  the C++ side needs GMP with its C++ interface.
+  Python 3.9, 3.11, 3.12 and 3.13. Other platforms are untested; the Python side uses only the
+  standard library and the C++ side needs GMP with its C++ interface. The documented floor is Python
+  3.9.14, not 3.9.0, because the checks call `sys.set_int_max_str_digits`, backported in 3.9.14.
 - One cosmetic TeX warning remains in the manuscript build: a slightly loose line in reference [10].
   No overfull boxes.

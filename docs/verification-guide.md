@@ -11,11 +11,12 @@ python3 -B verify-all.py --full   # full rebuild, ~7 min, needs g++/GMP
 ```
 
 Both validate every checksum first, exit **nonzero** on the first mismatch, and end with a single
-pass/fail line. Run Python with assertions enabled: the scripts refuse to run under `-O`.
+pass/fail line. Run Python with assertions enabled: the scripts refuse to run under `-O`. The floor
+is 3.9.14, not 3.9.0: the checks call `sys.set_int_max_str_digits`, backported in that release.
 
 | Requirement | Quick | Full |
 | --- | --- | --- |
-| Python 3.9+ (standard library only) | yes | yes |
+| Python 3.9.14+ (standard library only) | yes | yes |
 | `g++` with C++17 | no | yes |
 | GMP with the C++ interface (`libgmp-dev`, `libgmpxx4ldbl` on Debian/Ubuntu) | no | yes |
 | Network | no | no |

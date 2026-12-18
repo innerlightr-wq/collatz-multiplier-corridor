@@ -13,13 +13,19 @@ permissions:
 
 jobs:
   quick:
-    name: Quick verification (Python ${{ matrix.python }})
-    runs-on: ubuntu-latest
+    name: Quick verification (Python ${{ matrix.python }} on ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.9', '3.12', '3.13']
+        include:
+          # The documented floor. ubuntu-latest no longer offers Python 3.9, so the floor
+          # is exercised on a pinned legacy image.
+          - {python: '3.9',  os: 'ubuntu-22.04'}
+          - {python: '3.11', os: 'ubuntu-latest'}
+          - {python: '3.12', os: 'ubuntu-latest'}
+          - {python: '3.13', os: 'ubuntu-latest'}
     steps:
       - uses: actions/checkout@v4
 
